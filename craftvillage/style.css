@@ -20,7 +20,7 @@ h1 { margin: 40px 0 14px; color: var(--orilla); font-size: clamp(2.1rem, 8.2vw, 
 .fecha { margin: 14px 0 0; color: var(--orilla); font-size: .95rem; }
 .isla { display: block; width: min(112%, 940px); height: auto; margin: 10px 0 0 50%; transform: translateX(-50%); }
 /* La orilla: cantos de bloques de arena, con la misma inclinación que los de la aldea. */
-.orilla { position: absolute; left: 0; bottom: -1px; width: 100%; height: 42px; }
+.orilla { position: absolute; left: 0; bottom: -2px; width: 100%; height: 44px; }
 .orilla .cima { fill: var(--arena); } .orilla .canto { fill: var(--canto); } .orilla .tierra { fill: var(--papel); }
 
 /* Quién ve qué: cada uno es un edificio; nosotros, un solar vacío. */
