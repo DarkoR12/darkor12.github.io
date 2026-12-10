@@ -1,0 +1,84 @@
+/* La página es el edificio: cielo, azotea y fachada. Los colores son los de la app (Theme.swift) y la
+   calle la pinta la propia app. Con el modo oscuro se hace de noche. */
+@font-face { font-family: Bagel; src: url(bagel.woff) format("woff"); font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --cielo: #3ba4ee; --calle: url(calle-dia.jpg); --sobre-cielo: #1b1a45;
+  --pared: #cf5d42; --junta: #e08a66; --cornisa: #fff3e2; --marco: #fff3e2;
+  --luz: #ffe2a0; --tinta: #1b1a45; --persiana: #0c7a53; --lama: rgba(27,26,69,.26); --hierro: #2b2a5c; --enlace: #0a5c40;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --cielo: #1c1c50; --calle: url(calle-noche.jpg); --sobre-cielo: #fff3e2;
+    --pared: #6b3140; --junta: #84475a; --cornisa: #a894b8; --marco: #b9a8c6;
+    --luz: #ffc24d; --persiana: #0c6a4a; --lama: rgba(15,14,44,.4); --hierro: #0f0e2c; --enlace: #074632; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--pared); color: var(--tinta); overflow-wrap: break-word;
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; }
+h1, h2, summary, .marca { font-family: Bagel, system-ui, sans-serif; font-weight: 400; }
+a { color: var(--enlace); font-weight: 600; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #ffd257; outline-offset: 3px; border-radius: 6px; }
+
+/* Cielo y azotea */
+.cielo { background: var(--cielo); color: var(--sobre-cielo); }
+.barra, .titulo { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; font-size: 1.45rem; text-decoration: none; }
+.marca img { width: 40px; height: 40px; border-radius: 10px; }
+.idioma { display: flex; gap: 4px; }
+.idioma a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; color: inherit; font-size: .95rem; text-decoration: none; }
+.idioma a[href="#es"], body:has(#english:target) .idioma a[href="#english"] { background: #ffd257; color: #1b1a45; }
+body:has(#english:target) .idioma a[href="#es"] { background: none; color: inherit; }
+.titulo { padding-top: 34px; text-align: center; }
+h1 { margin: 0 auto; max-width: 13em; font-size: clamp(2.3rem, 8.5vw, 4.1rem); line-height: 1.02; text-wrap: balance; }
+.titulo p { max-width: 33em; margin: 14px auto 0; font-size: 1.1rem; text-wrap: pretty; }
+.titulo .fecha { font-size: .95rem; }
+.calle { height: clamp(300px, 34vw, 460px); margin-top: -6px; background: var(--calle) center bottom / auto 100% no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 110px); mask-image: linear-gradient(transparent, #000 110px); }
+@media (min-width: 1000px) { .calle { background-size: cover; background-position: center 62%; height: 400px; } }
+
+/* La cornisa y la fachada de ladrillo */
+.fachada { border-top: 16px solid var(--cornisa); box-shadow: inset 0 8px 0 rgba(27,26,69,.22); padding: 44px 20px 60px;
+  background: var(--pared); }
+.fachada { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='36'%3E%3Cpath d='M0 1h42M0 19h42M1 1v18M22 19v18' stroke='%23e08a66' stroke-width='2'/%3E%3C/svg%3E"); background-size: 42px 36px; background-position: center top; }
+@media (prefers-color-scheme: dark) { .fachada { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='36'%3E%3Cpath d='M0 1h42M0 19h42M1 1v18M22 19v18' stroke='%2384475a' stroke-width='2'/%3E%3C/svg%3E"); } }
+main { max-width: 760px; margin: 0 auto; }
+
+/* Un idioma cada vez. El título y el texto van por separado. */
+#english, #es { position: absolute; top: 0; }
+body:not(:has(#english:target)) .en, body:has(#english:target) .es { display: none !important; }
+
+/* Cada pregunta es una ventana: la persiana sube y se ve la respuesta */
+.ventanas { display: grid; gap: 34px 30px; }
+.ventana { position: relative; border: 10px solid var(--marco); background: var(--luz); }
+.ventana::before { content: ""; position: absolute; z-index: 1; inset: -10px -10px auto; height: 10px; background: var(--persiana); }
+.ventana::after { content: ""; position: absolute; left: -22px; right: -22px; bottom: -20px; height: 34px; pointer-events: none;
+  border-top: 4px solid var(--hierro);
+  background: repeating-linear-gradient(90deg, var(--hierro) 0 3px, transparent 3px 22px); }
+summary { display: flex; align-items: center; min-height: 138px; padding: 20px 22px 30px; cursor: pointer; list-style: none;
+  background: repeating-linear-gradient(0deg, var(--lama) 0 2px, transparent 2px 13px) bottom, var(--persiana); border-bottom: 6px solid rgba(27,26,69,.45);
+  color: #fff; font-size: clamp(1.35rem, 5.2vw, 1.7rem); line-height: 1.12; text-wrap: balance; transition: min-height .35s ease, padding .35s ease; }
+summary::-webkit-details-marker { display: none; }
+summary span { text-shadow: 0 1px 0 rgba(15,14,44,.35); }
+details[open] > summary { min-height: 76px; padding-bottom: 18px; }
+.dentro { padding: 18px 22px 40px; }
+.dentro p, .piso p { margin: .6em 0; max-width: 62ch; } .dentro > :first-child { margin-top: 0; }
+summary:focus-visible { outline-offset: -8px; }
+
+/* Privacidad: quién ve qué, y un piso por apartado */
+.quien { display: grid; gap: 34px; margin: 0 0 54px; padding: 0; list-style: none; }
+@media (min-width: 680px) { .quien { grid-template-columns: repeat(3, 1fr); gap: 46px; } }
+.quien .ventana { padding: 22px 18px 44px; }
+.quien h2 { font-size: 1.5rem; } .quien p { margin: 6px 0 0; }
+.quien .cerrada { background: repeating-linear-gradient(0deg, var(--lama) 0 2px, transparent 2px 13px), var(--persiana); color: #fff; }
+h2 { margin: 0 0 8px; font-size: 1.65rem; line-height: 1.1; text-wrap: balance; }
+.piso { margin: 0 0 18px; padding: 24px 24px 22px; background: var(--cornisa); }
+.piso > :last-child { margin-bottom: 0; }
+@media (prefers-color-scheme: dark) { .piso { background: #201f4a; color: #fff3e2; } .piso a { color: #ffd257; } }
+ul { margin: .6em 0; padding-left: 1.15em; } li { margin: .4em 0; max-width: 60ch; } .piso li::marker { color: #ff7a1a; }
+
+/* El portal */
+footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; padding: 22px 20px 30px; background: #123f35; color: #fff3e2; }
+footer a, footer span { display: flex; align-items: center; min-height: 44px; color: inherit; }
+@media (prefers-reduced-motion: reduce) { summary { transition: none; } }
