@@ -13,6 +13,7 @@ else if (!location.hash && !/^(es|ca|gl|eu)/i.test(navigator.language)) location
 <style>
 /* Cada app ocupa una franja a sangre. El fondo son los colores del borde de su icono, que se funde con ella. */
 @font-face { font-family: Bagel; src: url(azotea/bagel.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Anybody; src: url(craftvillage/anybody.woff) format("woff"); font-weight: 700; font-display: swap; }
 :root { color-scheme: light dark; --papel: #fff; --tinta: #14161c; --suave: #5b606c; }
 @media (prefers-color-scheme: dark) { :root { --papel: #17181c; --tinta: #f3f4f6; --suave: #a3a8b3; } }
 * { box-sizing: border-box; }
@@ -44,6 +45,8 @@ li:has(h2 a:focus-visible) { outline: 4px solid #ffd257; outline-offset: -4px; }
 .tienda a { display: flex; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .tienda span { display: flex; font-weight: 400; }
 #azotea h2 { font-family: Bagel, system-ui, sans-serif; font-weight: 400; letter-spacing: 0; }
+#craftvillage h2 { font-family: Anybody, system-ui, sans-serif; font-size: clamp(1.35rem, 2.9vw, 2.6rem); font-weight: 700; letter-spacing: -.01em; }
+#craftvillage:has(h2 a:focus-visible) { outline-color: #21182b; }
 #rumbo h2, #tidylog h2 { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-weight: 900; }
 @media (hover: hover) { .apps li:hover img { transform: scale(1.06); } }
 @media (min-width: 760px) {
@@ -61,7 +64,8 @@ li:has(h2 a:focus-visible) { outline: 4px solid #ffd257; outline-offset: -4px; }
 #rolpay { background: linear-gradient(#060d17 8%, #060d17 25%, #060d17 42%, #060d17 58%, #060d17 75%, #060d17 92%); }
 #fila { background: linear-gradient(#ee7d6a 8%, #e37872 25%, #ce6574 42%, #c85e84 58%, #c45e97 75%, #b95ca6 92%); }
 #azotea { background: linear-gradient(#6255a6 8%, #7f609b 25%, #9b6a90 42%, #b87586 58%, #d47f7b 75%, #f18a70 92%); }
-#craftvillage { background: linear-gradient(#0f211b 8%, #10211b 25%, #0f211b 42%, #10221c 58%, #10211b 75%, #10221c 92%); }
+/* El icono de CraftVillage es de día: su mar es claro y el texto va en oscuro */
+#craftvillage { background: #86d3cd; color: #21182b; }
 #rumbo { background: linear-gradient(#063f30 8%, #074835 25%, #074b37 42%, #074635 58%, #063c2f 75%, #042f27 92%); }
 #riftline { background: linear-gradient(#421219 8%, #3d1118 25%, #371016 42%, #300e14 58%, #2a0d12 75%, #240c10 92%); }
 /* Bajo el texto, un velo del mismo tono: sin él el blanco no se lee sobre el coral */
@@ -138,8 +142,8 @@ body:not(:has(#english:target)) .en, body:has(#english:target) .es { display: no
 <img src="portada/craftvillage.webp" alt="" width="720" height="720">
 <div class="texto">
 <h2><a href="craftvillage/">CraftVillage</a></h2>
-<p class="es">Listas y proyectos para vuestro mundo de Minecraft.</p>
-<p class="en" lang="en">Lists and projects for the Minecraft world you share.</p>
+<p class="es">Vuestras listas de Minecraft, convertidas en una aldea.</p>
+<p class="en" lang="en">Your Minecraft lists, turned into a village.</p>
 <p class="tienda"><a href="https://apps.apple.com/es/app/craftvillage/id6821770737" aria-label="CraftVillage en la App Store">App Store</a></p>
 </div>
 </li>

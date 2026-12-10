@@ -1,0 +1,56 @@
+/* Los mismos colores, letra y esquinas que la app (Theme.swift y Biome.swift). La aldea está en el mar; el texto, en tierra. */
+@font-face { font-family: Anybody; src: url(anybody.woff) format("woff"); font-weight: 700; font-display: swap; }
+:root { color-scheme: light dark; --mar: #86d3cd; --papel: #fff; --panel: #f4eff4; --tinta: #21182b; --suave: #62566d; --raya: #ddd3df; --acento: #0b7a68; --sobre: #fff; --arena: #ecd9a0; --canto: #cdb489; --orilla: #21182b; }
+@media (prefers-color-scheme: dark) { :root { --mar: #232f57; --papel: #17111f; --panel: #251c30; --tinta: #f3edf5; --suave: #b5a9c0; --raya: #3d3149; --acento: #4fc9ae; --sobre: #10201c; --arena: #6d6c72; --canto: #54535f; --orilla: #f3edf5; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, .marca { font-family: Anybody, -apple-system, system-ui, sans-serif; font-weight: 700; text-wrap: balance; }
+.hoja { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+.mar { position: relative; padding-bottom: 54px; background: linear-gradient(var(--papel), var(--papel)) bottom / 100% 8px no-repeat var(--mar); overflow: hidden; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 18px; }
+.marca { display: inline-flex; align-items: center; gap: 11px; min-height: 46px; color: var(--orilla); font-size: 1.2rem; text-decoration: none; }
+.marca img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgb(33 24 43 / .16); }
+.idioma { display: flex; margin: 0 -12px; }
+.idioma a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--orilla); font-weight: 500; text-decoration: none; }
+@media (max-width: 440px) { .marca { gap: 9px; font-size: 1rem; } .idioma { margin: 0 -9px; } .idioma a { padding: 0 9px; } }
+h1 { margin: 40px 0 14px; color: var(--orilla); font-size: clamp(2.1rem, 8.2vw, 3.5rem); line-height: 1.06; letter-spacing: -.01em; }
+.entrada { max-width: 30em; margin: 0; color: var(--orilla); font-size: 1.2rem; line-height: 1.45; }
+.fecha { margin: 14px 0 0; color: var(--orilla); font-size: .95rem; }
+.isla { display: block; width: min(112%, 940px); height: auto; margin: 10px 0 0 50%; transform: translateX(-50%); }
+/* La orilla: cantos de bloques de arena, con la misma inclinación que los de la aldea. */
+.orilla { position: absolute; left: 0; bottom: -1px; width: 100%; height: 42px; }
+.orilla .cima { fill: var(--arena); } .orilla .canto { fill: var(--canto); } .orilla .tierra { fill: var(--papel); }
+
+/* Quién ve qué: cada uno es un edificio; nosotros, un solar vacío. */
+.quien { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px; margin: 26px 0 34px; padding: 0; list-style: none; }
+.quien li { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: end; }
+.quien li > div { align-self: center; }
+.quien img, .quien svg { display: block; width: 92px; height: auto; color: var(--suave); }
+.quien h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.quien p { margin: 0; }
+@media (max-width: 620px) { .quien { grid-template-columns: 1fr; gap: 24px; } }
+
+section { padding: 30px 0 26px; border-top: 1px solid var(--raya); }
+main > div > section:first-child { border-top: 0; }
+h2 { margin: 0 0 10px; font-size: 1.4rem; line-height: 1.2; }
+p { margin: .7em 0; } section > :last-child { margin-bottom: 0; }
+ul, ol { margin: .7em 0; padding-left: 1.25em; } li { margin: .45em 0; } section li::marker { color: var(--suave); }
+a { color: var(--acento); font-weight: 600; text-underline-offset: 3px; }
+.boton { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 8px; background: var(--acento); color: var(--sobre); font-size: 1.05rem; text-decoration: none; }
+.boton:active { opacity: .8; }
+a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 3px; }
+.mar a:focus-visible { outline-color: var(--orilla); }
+footer { padding: 22px 0 56px; border-top: 1px solid var(--raya); color: var(--suave); font-size: .9rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 1rem; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Un idioma cada vez */
+#es, #english { position: absolute; top: 0; }
+.en { display: none; }
+body:has(#english:target) .en { display: revert; }
+body:has(#english:target) .es { display: none; }
+body:has(#english:target) .quien.en { display: grid; }
+.idioma a[href="#es"], body:has(#english:target) .idioma a[href="#english"] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+body:has(#english:target) .idioma a[href="#es"] { font-weight: 500; text-decoration: none; }
