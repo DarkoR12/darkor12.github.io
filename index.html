@@ -1,2 +1,173 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riftline — League of Legends Esports</title><meta name="description" content="Sigue las competiciones de League of Legends Esports con Riftline."><style> :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#090a0d;color:#f7f5f6}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#411a24 0,transparent 42%),#090a0d}main,footer{max-width:1080px;margin:auto;padding:32px 26px}header{display:flex;justify-content:space-between;align-items:center}a{color:#ff6b7b}header a{color:#d4cdd0;text-decoration:none;font-size:14px}.brand{font-weight:850;letter-spacing:.14em;font-size:19px}.mark{color:#f53750;margin-right:9px}.hero{padding:120px 0 90px;max-width:780px}.eyebrow{color:#fa5168;text-transform:uppercase;font-size:12px;letter-spacing:.22em;font-weight:800}h1{font-size:clamp(48px,9vw,104px);line-height:.95;letter-spacing:-.065em;margin:24px 0}h1 span{color:#f6455c}p{color:#b8b2b6;line-height:1.75}.hero p{font-size:19px;max-width:610px}.badge{display:inline-block;border:1px solid #493038;border-radius:100px;padding:10px 16px;font-size:13px;color:#f4a7b1;margin-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#141216;border:1px solid #30252c;border-radius:20px;padding:25px}.card b{font-size:18px}.card p{font-size:14px;margin-bottom:0}.legal{margin:90px 0 20px;max-width:780px}.legal h2{font-size:28px;letter-spacing:-.04em}.legal h3{margin-top:30px;font-size:16px}footer{border-top:1px solid #2b2328;color:#8c858a;font-size:12px;line-height:1.7}.disclaimer{max-width:740px}@media(max-width:600px){.hero{padding:90px 0 65px}header a{font-size:12px}.hero p{font-size:17px}}</style></head><body><main><header><div class="brand"><span class="mark">✦</span>RIFTLINE</div><a href="#privacidad">Privacidad y contacto</a></header><section class="hero"><div class="eyebrow">League of Legends Esports · iOS</div><h1>El partido,<br><span>más cerca.</span></h1><p>Calendarios, equipos y estadísticas para seguir las competiciones de League of Legends desde tu iPhone.</p><span class="badge">En preparación</span></section><section class="grid"><article class="card"><b>Tu competición</b><p>Descubre series y equipos de las ligas disponibles, desde la LEC hasta Worlds.</p></article><article class="card"><b>Centro de partido</b><p>Consulta resultados y estadísticas por mapa cuando los datos estén disponibles.</p></article><article class="card"><b>A tu manera</b><p>Sigue tus favoritos, consulta Live Activities y activa el modo sin spoilers.</p></article></section><section class="legal" id="privacidad"><h2>Privacidad</h2><p>Riftline no requiere una cuenta. Las preferencias, como los equipos y competiciones que sigues y el modo sin spoilers, se guardan en el dispositivo y pueden incluirse en las copias de seguridad de Apple.</p><p>La aplicación consulta servicios de terceros para obtener información e imágenes. Al conectar con ellos, esos servicios pueden recibir datos técnicos de la conexión, como la dirección IP, de acuerdo con sus propias políticas. Riftline no incorpora publicidad ni herramientas propias de analítica en la versión actual.</p><p>Los avisos locales y las Live Activities se gestionan en el dispositivo. Puedes eliminar los datos locales desinstalando la app; las copias de seguridad que gestiones por separado pueden conservarlos.</p><h3>Contacto</h3><p>Para consultas o soporte: <a href="mailto:hanzobot@icloud.com">hanzobot@icloud.com</a>.</p></section></main><footer><div>© 2026 Riftline</div><p class="disclaimer">Riftline isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></footer></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps de Roberto Pitarch</title>
+<meta name="description" content="HanShot, TidyLog, RolPay, Fila, Azotea, CraftVillage, Rumbo y Riftline: ayuda y privacidad de cada app.">
+<script>
+// La portada era la página de Riftline: sus enlaces antiguos a #privacidad siguen llegando.
+if (location.hash === '#privacidad') location.replace('riftline/#privacidad');
+else if (!location.hash && !/^(es|ca|gl|eu)/i.test(navigator.language)) location.replace('#english');
+</script>
+<style>
+/* Cada app ocupa una franja a sangre. El fondo son los colores del borde de su icono, que se funde con ella. */
+@font-face { font-family: Bagel; src: url(azotea/bagel.woff) format("woff"); font-display: swap; }
+:root { color-scheme: light dark; --papel: #fff; --tinta: #14161c; --suave: #5b606c; }
+@media (prefers-color-scheme: dark) { :root { --papel: #17181c; --tinta: #f3f4f6; --suave: #a3a8b3; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; }
+:focus-visible { outline: 3px solid #ffd257; outline-offset: 3px; border-radius: 4px; }
+
+.cabecera { display: flex; flex-direction: column-reverse; gap: 10px; padding: 12px 24px 26px; }
+h1 { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.cabecera p { margin: 8px 0 0; color: var(--suave); text-wrap: pretty; }
+.idioma { display: flex; flex: none; margin: 0 -12px; }
+.idioma a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--suave); font-size: .95rem; text-decoration: none; }
+.idioma a[href="#es"], body:has(#english:target) .idioma a[href="#english"] { color: var(--tinta); font-weight: 700; }
+body:has(#english:target) .idioma a[href="#es"] { color: var(--suave); font-weight: 400; }
+
+.apps { display: grid; margin: 0; padding: 0; list-style: none; }
+.apps li { position: relative; display: flex; min-height: 208px; overflow: hidden; color: #fff; }
+.apps img { position: absolute; top: 0; right: -12px; width: auto; height: 100%; aspect-ratio: 1; transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+.texto { position: relative; display: flex; flex-direction: column; justify-content: center; width: 52%; padding: 20px 0 20px 24px; }
+h2 { margin: 0; font-size: clamp(1.75rem, 3.6vw, 3.3rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+h2 a { color: inherit; text-decoration: none; }
+h2 a::after { content: ""; position: absolute; inset: 0 -100vw 0 0; }
+h2 a:focus-visible { outline: none; }
+li:has(h2 a:focus-visible) { outline: 4px solid #ffd257; outline-offset: -4px; }
+.texto p { margin: 8px 0 0; max-width: 24em; text-wrap: pretty; }
+.texto .tienda { position: relative; width: fit-content; margin: 4px 0 -10px; font-size: .95rem; font-weight: 600; }
+.tienda a, .tienda span { align-items: center; min-height: 44px; }
+.tienda a { display: flex; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.tienda span { display: flex; font-weight: 400; }
+#azotea h2 { font-family: Bagel, system-ui, sans-serif; font-weight: 400; letter-spacing: 0; }
+#rumbo h2, #tidylog h2 { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-weight: 900; }
+@media (hover: hover) { .apps li:hover img { transform: scale(1.06); } }
+@media (min-width: 760px) {
+  .apps { grid-template-columns: 1fr 1fr; }
+  .apps li { min-height: clamp(250px, 23vw, 400px); }
+  .texto { width: 54%; padding-left: clamp(28px, 4vw, 72px); }
+  .texto p { font-size: 1.1rem; }
+  .apps img { right: 0; }
+  .idioma { margin-top: -6px; }
+  .cabecera { flex-direction: row; align-items: flex-start; justify-content: space-between; padding: 38px clamp(28px, 4vw, 72px) 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .apps img { transition: none; } .apps li:hover img { transform: none; } }
+#hanshot { background: linear-gradient(#000000 8%, #000000 25%, #000000 42%, #000000 58%, #000000 75%, #000000 92%); }
+#tidylog { background: linear-gradient(#245cff 8%, #245cff 25%, #245cff 42%, #245cff 58%, #245cff 75%, #245cff 92%); }
+#rolpay { background: linear-gradient(#060d17 8%, #060d17 25%, #060d17 42%, #060d17 58%, #060d17 75%, #060d17 92%); }
+#fila { background: linear-gradient(#ee7d6a 8%, #e37872 25%, #ce6574 42%, #c85e84 58%, #c45e97 75%, #b95ca6 92%); }
+#azotea { background: linear-gradient(#6255a6 8%, #7f609b 25%, #9b6a90 42%, #b87586 58%, #d47f7b 75%, #f18a70 92%); }
+#craftvillage { background: linear-gradient(#0f211b 8%, #10211b 25%, #0f211b 42%, #10221c 58%, #10211b 75%, #10221c 92%); }
+#rumbo { background: linear-gradient(#063f30 8%, #074835 25%, #074b37 42%, #074635 58%, #063c2f 75%, #042f27 92%); }
+#riftline { background: linear-gradient(#421219 8%, #3d1118 25%, #371016 42%, #300e14 58%, #2a0d12 75%, #240c10 92%); }
+/* Bajo el texto, un velo del mismo tono: sin él el blanco no se lee sobre el coral */
+#azotea::before, #fila::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(48,16,72,.62) 30%, transparent 68%); }
+.texto { z-index: 2; }
+
+footer { padding: 32px 24px 48px; color: var(--suave); font-size: .9rem; }
+footer p { max-width: 46em; margin: 0 0 12px; }
+footer a { color: var(--tinta); text-underline-offset: 3px; }
+@media (min-width: 760px) { footer { padding-left: clamp(28px, 4vw, 72px); } }
+
+#english, #es { position: absolute; top: 0; }
+body:not(:has(#english:target)) .en, body:has(#english:target) .es { display: none !important; }
+</style>
+</head>
+<body>
+<span id="es"></span><span id="english"></span>
+<header class="cabecera">
+<div>
+<h1><span class="es">Apps de Roberto Pitarch</span><span class="en" lang="en">Apps by Roberto Pitarch</span></h1>
+<p class="es">Entra en la tuya para ver la ayuda y la privacidad.</p>
+<p class="en" lang="en">Open yours for help and privacy.</p>
+</div>
+<nav class="idioma" aria-label="Idioma · Language"><a href="#es" lang="es">Español</a><a href="#english" lang="en">English</a></nav>
+</header>
+<main>
+<ul class="apps">
+<li id="hanshot">
+<img src="portada/hanshot.webp" alt="" width="720" height="720">
+<div class="texto">
+<h2><a href="hanshot/">HanShot</a></h2>
+<p class="es">Retos para jugar con amigos. Solo para mayores de 18.</p>
+<p class="en" lang="en">Dares to play with friends. Over 18s only.</p>
+<p class="tienda"><a href="https://apps.apple.com/es/app/hanshot/id6744020352" aria-label="HanShot en la App Store">App Store</a></p>
+</div>
+</li>
+<li id="tidylog">
+<img src="portada/tidylog.webp" alt="" width="720" height="720">
+<div class="texto">
+<h2><a href="tidylog/">TidyLog</a></h2>
+<p class="es">Qué toca limpiar en casa y a quién le toca.</p>
+<p class="en" lang="en">What needs cleaning at home, and whose turn it is.</p>
+<p class="tienda"><a href="https://apps.apple.com/es/app/tidylog-limpieza-del-hogar/id6746517814" aria-label="TidyLog en la App Store">App Store</a></p>
+</div>
+</li>
+<li id="rolpay">
+<img src="portada/rolpay.webp" alt="" width="720" height="720">
+<div class="texto">
+<h2><a href="rolpay/">RolPay</a></h2>
+<p class="es">Una cuenta para cada personaje de tu partida de rol.</p>
+<p class="en" lang="en">An account for every character in your role-playing game.</p>
+<p class="tienda"><a href="https://apps.apple.com/es/app/rolpay/id6817317174" aria-label="RolPay en la App Store">App Store</a></p>
+</div>
+</li>
+<li id="fila">
+<img src="portada/fila.webp" alt="" width="720" height="720">
+<div class="texto">
+<h2><a href="fila/">Fila</a></h2>
+<p class="es">Chat y juegos con quien tienes cerca, sin internet.</p>
+<p class="en" lang="en">Chat and games with people nearby, no internet needed.</p>
+<p class="tienda"><a href="https://apps.apple.com/es/app/fila-chat-y-juegos-sin-red/id6833643391" aria-label="Fila en la App Store">App Store</a></p>
+</div>
+</li>
+<li id="azotea">
+<img src="portada/azotea.webp" alt="" width="720" height="720">
+<div class="texto">
+<h2><a href="azotea/">Azotea</a></h2>
+<p class="es">Miras las ventanas y sabes quién puede quedar.</p>
+<p class="en" lang="en">Look at the windows and see which friends are free.</p>
+<p class="tienda"><span class="es">Próximamente</span><span class="en" lang="en">Coming soon</span></p>
+</div>
+</li>
+<li id="craftvillage">
+<img src="portada/craftvillage.webp" alt="" width="720" height="720">
+<div class="texto">
+<h2><a href="craftvillage/">CraftVillage</a></h2>
+<p class="es">Listas y proyectos para vuestro mundo de Minecraft.</p>
+<p class="en" lang="en">Lists and projects for the Minecraft world you share.</p>
+<p class="tienda"><a href="https://apps.apple.com/es/app/craftvillage/id6821770737" aria-label="CraftVillage en la App Store">App Store</a></p>
+</div>
+</li>
+<li id="rumbo">
+<img src="portada/rumbo.webp" alt="" width="720" height="720">
+<div class="texto">
+<h2><a href="rumbo/">Rumbo</a></h2>
+<p class="es">Cinco lugares al día. ¿A cuánto te quedas?</p>
+<p class="en" lang="en">Five places a day. How close can you get?</p>
+<p class="tienda"><span class="es">Próximamente</span><span class="en" lang="en">Coming soon</span></p>
+</div>
+</li>
+<li id="riftline">
+<img src="portada/riftline.webp" alt="" width="720" height="720">
+<div class="texto">
+<h2><a href="riftline/">Riftline</a></h2>
+<p class="es">Partidos y resultados de los esports de League of Legends.</p>
+<p class="en" lang="en">Matches and results from League of Legends esports.</p>
+<p class="tienda"><span class="es">Próximamente</span><span class="en" lang="en">Coming soon</span></p>
+</div>
+</li>
+</ul>
+</main>
+<footer>
+<p><span class="es">¿Algo no funciona?</span><span class="en" lang="en">Something not working?</span> <a href="mailto:hanzobot@icloud.com">hanzobot@icloud.com</a></p>
+<p class="es">CraftVillage no es un producto oficial de Minecraft ni está asociado con Mojang o Microsoft.</p>
+<p class="en" lang="en">CraftVillage is not an official Minecraft product and is not associated with Mojang or Microsoft.</p>
+<p lang="en">Riftline isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+</footer>
+</body>
+</html>
