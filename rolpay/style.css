@@ -1,0 +1,52 @@
+/* Los mismos colores, letra y fichas que la app (Theme.swift y Pieces.swift). El texto está escrito encima de la mesa. */
+@font-face { font-family: Gabarito; src: url(gabarito.ttf) format("truetype"); font-weight: 400 900; font-display: swap; }
+:root { color-scheme: dark light; --noche: #0d1721; --mesa: #182735; --alto: #26394b; --raya: #2a3d50; --tinta: #f3f8ec; --suave: #a3b4c5; --moneda: #cefa69; --enlace: #cefa69; }
+@media (prefers-color-scheme: light) { :root { --noche: #e6edf2; --mesa: #fff; --alto: #cfdbe4; --raya: #d3dee6; --tinta: #0d1721; --suave: #4c6072; --enlace: #0d1721; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--mesa); color: var(--tinta); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, .marca, .idioma a, .boton { font-family: Gabarito, -apple-system, system-ui, sans-serif; text-wrap: balance; }
+.hoja { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+.alto { background: var(--noche); overflow: hidden; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; }
+.marca { display: inline-flex; align-items: center; gap: 11px; min-height: 46px; color: var(--tinta); font-size: 1.35rem; font-weight: 800; text-decoration: none; }
+.marca img { width: 40px; height: 40px; border-radius: 10px; }
+.idioma { display: flex; gap: 4px; }
+.idioma a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 15px; color: var(--suave); font-weight: 700; text-decoration: none; }
+h1 { margin: 44px 0 12px; font-size: clamp(2.7rem, 10.5vw, 4.4rem); line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+.entrada { max-width: 30em; margin: 0; font-size: 1.2rem; line-height: 1.45; }
+.fecha { margin: 14px 0 0; color: var(--suave); font-size: .95rem; }
+.mesa { display: block; width: 100%; height: clamp(300px, 36.7vw, 520px); margin-top: 26px; }
+.mesa svg { display: block; width: 100%; height: 100%; }
+
+/* Quién ve qué: cada uno con su ficha; nosotros, con la de quien no está */
+.quien { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 34px; margin: 34px 0 20px; padding: 0; list-style: none; }
+.quien li { display: grid; grid-template-columns: 62px 1fr; gap: 16px; align-items: start; }
+.quien svg { width: 62px; color: var(--suave); }
+.quien h2 { margin: 0 0 3px; font-size: 1.35rem; }
+.quien p { margin: 0; }
+@media (max-width: 620px) { .quien { grid-template-columns: 1fr; gap: 24px; } }
+
+section { padding: 30px 0 26px; border-top: 1px solid var(--raya); }
+h2 { margin: 0 0 10px; font-size: 1.7rem; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
+p { margin: .7em 0; } section > :last-child { margin-bottom: 0; }
+ul { margin: .7em 0; padding-left: 1.2em; } li { margin: .45em 0; } section li::marker { color: var(--suave); }
+a { color: var(--enlace); font-weight: 600; text-underline-offset: 3px; }
+.boton { display: inline-flex; align-items: center; min-height: 60px; padding: 0 28px; border-radius: 20px; background: var(--moneda); color: #0d1721; font-size: 1.2rem; font-weight: 800; text-decoration: none; }
+.boton:active { transform: scale(.97); }
+a:focus-visible { outline: 3px solid var(--enlace); outline-offset: 3px; border-radius: 8px; }
+footer { display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 26px 0 56px; border-top: 1px solid var(--raya); }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--suave); }
+
+/* Un idioma cada vez */
+#es, #english { position: absolute; top: 0; }
+.en { display: none; }
+body:has(#english:target) .en { display: revert; }
+body:has(#english:target) .es { display: none; }
+body:has(#english:target) .quien.en { display: grid; }
+.idioma a[href="#es"], body:has(#english:target) .idioma a[href="#english"] { background: var(--alto); color: var(--tinta); }
+body:has(#english:target) .idioma a[href="#es"] { background: none; color: var(--suave); }
+
+/* La ficha blanca se perdería sobre la mesa clara: lleva borde, como en la app */
+@media (prefers-color-scheme: light) { .blanca { stroke: #929a98; stroke-width: 2.5; } }
