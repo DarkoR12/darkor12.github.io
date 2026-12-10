@@ -3,18 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f1f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>HanShot · Soporte</title>
-<link rel="stylesheet" href="../legal.css">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script>if (!location.hash && !/^(es|ca|gl|eu)/i.test(navigator.language)) location.replace('#english')</script>
 </head>
 <body>
-<h1>HanShot</h1>
-<p>¿Necesitas ayuda con HanShot? Escribe a <a href="mailto:hanzobot@icloud.com">hanzobot@icloud.com</a>.</p>
-<p><a href="privacidad.html">Política de privacidad</a></p>
-<hr>
-<div lang="en">
-<p>Need help with HanShot? Write to <a href="mailto:hanzobot@icloud.com">hanzobot@icloud.com</a>.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="club" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="4.9"/><circle cx="6.1" cy="13.6" r="4.9"/><circle cx="17.9" cy="13.6" r="4.9"/><path d="M11 11h2c0 5 .8 8.500 3.500 11h-9C10.200 19.500 11 16 11 11z"/></symbol><symbol id="diamond" viewBox="0 0 24 24"><path d="M12 1l8 11-8 11-8-11z"/></symbol><symbol id="spade" viewBox="0 0 24 24"><path d="M12 1c3 4.500 9.500 7.500 9.500 12.500 0 4.500-5.500 6-8.300 2.800.2 2.600 1.100 4.300 2.800 5.700H8c1.700-1.400 2.600-3.100 2.800-5.700C8 19.500 2.500 18 2.500 13.500 2.500 8.500 9 5.500 12 1z"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 22C6 17 1.500 13 1.500 8 1.500 2.500 8.500 1 12 6c3.500-5 10.500-3.500 10.500 2 0 5-4.500 9-10.500 14z"/></symbol></svg>
+<div class="hoja">
+<header class="barra">
+<a class="marca" href="./"><svg viewBox="120 30 720 900" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff544d"/><stop offset=".5" stop-color="#ed2133"/><stop offset="1" stop-color="#9e0a1f"/></linearGradient></defs><path d="M300 270C270 210 225 170 225 120C225 85 265 70 300 75" fill="none" stroke="#5cb84d" stroke-width="45" stroke-linecap="round"/><path d="M360 260C610 255 870 620 725 905C700 720 450 490 250 460C170 420 220 275 360 260Z" fill="url(#g)"/><path d="M450 330C570 330 650 420 690 540" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="28" stroke-linecap="round"/><path d="M230 300C270 245 340 220 400 235C420 270 400 300 360 320C340 330 320 320 300 330C290 360 280 390 250 400C215 380 205 335 230 300Z" fill="#5cb84d"/></svg>HanShot</a>
+<nav class="idioma" aria-label="Idioma · Language"><a href="#es" lang="es">Español</a><a href="#english" lang="en">English</a></nav>
+</header>
+<main>
+<div id="es">
+<h1>¿Te echamos una mano?</h1>
+<p class="entrada">HanShot es un juego de retos para jugar con tus amigos, solo para mayores de 18 años.</p>
+<ul class="mano">
+<li class="carta"><svg aria-hidden="true"><use href="#club"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#club"/></svg><b>Retos</b></li>
+<li class="carta"><svg aria-hidden="true"><use href="#diamond"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#diamond"/></svg><b>Límites</b></li>
+<li class="carta"><svg aria-hidden="true"><use href="#spade"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spade"/></svg><b>Cartas</b></li>
+<li class="carta"><svg aria-hidden="true"><use href="#heart"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg><b>Hot</b></li>
+</ul>
+<section class="panel">
+<h2>¿Necesito una cuenta?</h2>
+<p>No. Escribes los nombres de quienes juegan y empezáis.</p>
+</section>
+<section class="panel">
+<h2>¿Cómo se unen otros móviles?</h2>
+<p>En la partida, toca el botón del código QR. Los demás lo escanean desde la pestaña Cartas, o escriben el código, y ya pueden lanzar cartas.</p>
+</section>
+<section class="panel">
+<h2>Me salen retos demasiado fuertes</h2>
+<p>En Jugadores, toca tu nombre y baja tus límites. El juego nunca te dará un reto por encima.</p>
+</section>
+<section class="panel">
+<h2>¿Se puede jugar sin beber?</h2>
+<p>Sí. Elige «Sin tragos» al crear la partida o en Ajustes: los castigos pasan a ser pequeñas pruebas.</p>
+</section>
+<section class="panel">
+<h2>No veo mis cartas en otro iPhone</h2>
+<p>Las cartas van con tu iCloud. Comprueba que los dos usan la misma cuenta y abre HanShot con conexión.</p>
+</section>
+<section class="panel">
+<h2>¿Otra cosa?</h2>
+<p>Cuéntanos qué pasaba y qué iPhone tienes.</p>
+<p><a class="boton" href="mailto:hanzobot@icloud.com">Escríbenos</a></p>
+</section>
+<p><a href="privacidad.html#es">Política de privacidad</a></p>
+</div>
+<div id="english" lang="en">
+<h1>Need a hand?</h1>
+<p class="entrada">HanShot is a party game of dares to play with your friends, for people over 18 only.</p>
+<ul class="mano">
+<li class="carta"><svg aria-hidden="true"><use href="#club"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#club"/></svg><b>Dares</b></li>
+<li class="carta"><svg aria-hidden="true"><use href="#diamond"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#diamond"/></svg><b>Limits</b></li>
+<li class="carta"><svg aria-hidden="true"><use href="#spade"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spade"/></svg><b>Cards</b></li>
+<li class="carta"><svg aria-hidden="true"><use href="#heart"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg><b>Hot</b></li>
+</ul>
+<section class="panel">
+<h2>Do I need an account?</h2>
+<p>No. Type the names of whoever’s playing and start.</p>
+</section>
+<section class="panel">
+<h2>How do other phones join?</h2>
+<p>During the game, tap the QR code button. Everyone else scans it from the Cards tab, or types the code, and they can start playing cards.</p>
+</section>
+<section class="panel">
+<h2>I’m getting dares that are too much</h2>
+<p>In Players, tap your name and lower your limits. The game will never give you a dare above them.</p>
+</section>
+<section class="panel">
+<h2>Can we play without drinking?</h2>
+<p>Yes. Choose “No sips” when you create the game or in Settings: penalties become little challenges.</p>
+</section>
+<section class="panel">
+<h2>I can’t see my cards on another iPhone</h2>
+<p>Cards live in your iCloud. Check that both phones use the same account, and open HanShot while online.</p>
+</section>
+<section class="panel">
+<h2>Something else?</h2>
+<p>Tell us what happened and which iPhone you have.</p>
+<p><a class="boton" href="mailto:hanzobot@icloud.com">Email us</a></p>
+</section>
 <p><a href="privacidad.html#english">Privacy policy</a></p>
 </div>
-<footer><a href="../apps/">Todas las apps</a></footer>
+</main>
+<footer><a href="../apps/">Todas las apps · All apps</a><span>© 2026 Roberto Pitarch</span></footer>
+</div>
 </body>
 </html>
