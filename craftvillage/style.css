@@ -8,7 +8,7 @@ body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55
 h1, h2, .marca { font-family: Anybody, -apple-system, system-ui, sans-serif; font-weight: 700; text-wrap: balance; }
 .hoja { max-width: 720px; margin: 0 auto; padding: 0 24px; }
 
-.mar { position: relative; padding-bottom: 54px; background: linear-gradient(var(--papel), var(--papel)) bottom / 100% 8px no-repeat var(--mar); overflow: hidden; }
+.mar { position: relative; padding-bottom: 54px; background: linear-gradient(var(--mar), var(--mar)) top / 100% calc(100% - 12px) no-repeat; overflow: hidden; }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 18px; }
 .marca { display: inline-flex; align-items: center; gap: 11px; min-height: 46px; color: var(--orilla); font-size: 1.2rem; text-decoration: none; }
 .marca img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgb(33 24 43 / .16); }
