@@ -29,11 +29,21 @@ h1 { margin-top: 22px; font-size: clamp(3rem, 14vw, 4.6rem); }
 .boton[hidden] { display: none; }
 footer { align-items: center; }
 .nota { color: var(--suave); font-size: .95rem; }
-.panel { margin-top: 26px; } .panel + .panel, .ios + .panel { margin-top: 12px; }
-.android, .es-android .ios { display: none; } .es-android .android { display: block; }
+.panel { margin-top: 26px; } .panel + .panel, .ordenador + .panel { margin-top: 12px; }
+.android, .ordenador, .es-android .ios, .es-ordenador .ios { display: none; }
+.es-android .android, .es-ordenador .ordenador { display: block; }
 </style>
 <script>
-if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('es-android');
+// Solo se acepta un código con la forma de los de HanShot
+var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+if (!/^[A-Z0-9]{6}$/.test(code)) code = '';
+var ua = navigator.userAgent;
+// El iPad se presenta como un Mac, pero con pantalla táctil
+var esApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+if (/Android/i.test(ua)) document.documentElement.classList.add('es-android');
+else if (!esApple) document.documentElement.classList.add('es-ordenador');
+// Una web no puede saber si la app está instalada. Safari sí: su barra dice «Abrir» u «Obtener».
+else document.write('<meta name="apple-itunes-app" content="app-id=6744020352' + (code ? ', app-argument=hanshot://join?code=' + code : '') + '">');
 if (!location.hash && !/^(es|ca|gl|eu)/i.test(navigator.language)) location.replace('#english');
 </script>
 </head>
@@ -59,6 +69,11 @@ if (!location.hash && !/^(es|ca|gl|eu)/i.test(navigator.language)) location.repl
 <p class="entrada">Pide que te apunten en el móvil de la mesa. Te tocarán los mismos retos que a los demás.</p>
 <p class="nota">Juego para mayores de 18 años. Por ahora, lanzar cartas desde tu móvil solo se puede en iPhone.</p>
 </div>
+<div class="ordenador">
+<h1>Escanéalo con tu iPhone</h1>
+<p class="entrada">Las cartas se lanzan desde el móvil: apunta al QR de la mesa con la cámara del iPhone. Si no tienes, juegas igual con el móvil de la mesa.</p>
+<p class="acciones"><a class="boton" href="https://apps.apple.com/app/hanshot/id6744020352">Ver HanShot en el App Store</a></p>
+</div>
 <section class="panel"><h2>¿Cómo se juega?</h2><p>Sale un reto con uno o varios nombres. Alguien lo lee en alto y a quien le toca, lo hace. Cada persona decide antes hasta dónde quiere llegar.</p></section>
 </div>
 <div id="english" lang="en">
@@ -76,15 +91,18 @@ if (!location.hash && !/^(es|ca|gl|eu)/i.test(navigator.language)) location.repl
 <p class="entrada">Ask them to add you on the table’s phone. You’ll get the same dares as everyone else.</p>
 <p class="nota">A game for people over 18. For now, you can only play cards from your own phone on iPhone.</p>
 </div>
+<div class="ordenador">
+<h1>Scan it with your iPhone</h1>
+<p class="entrada">You play cards from your phone: point your iPhone camera at the table’s QR code. If you don’t have one, you can still play on the table’s phone.</p>
+<p class="acciones"><a class="boton" href="https://apps.apple.com/app/hanshot/id6744020352">See HanShot on the App Store</a></p>
+</div>
 <section class="panel"><h2>How does it work?</h2><p>A dare comes up with one or more names on it. Someone reads it out loud and whoever it names does it. Everyone sets how far they want to go beforehand.</p></section>
 </div>
 </main>
 <footer><span><a href="../privacidad.html">Privacidad · Privacy</a></span><span>© 2026 Roberto Pitarch</span></footer>
 </div>
 <script>
-// Solo se acepta un código con la forma de los de HanShot
-var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
-if (/^[A-Z0-9]{6}$/.test(code)) {
+if (code) {
   document.querySelectorAll('.codigo').forEach(function (p) { p.querySelector('b').textContent = code; p.hidden = false; });
   document.querySelectorAll('.abrir').forEach(function (a) { a.href = 'hanshot://join?code=' + code; a.hidden = false; });
 }
