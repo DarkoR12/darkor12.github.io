@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["CQPN8YY5M5.robertopitarch.HanShot"],
+        "components": [{ "/": "/hanshot/mesa/*", "comment": "Invitación a una mesa de HanShot" }]
+      }
+    ]
+  }
+}

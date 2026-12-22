@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f1f1f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Te invitan a una mesa de HanShot">
+<meta property="og:description" content="Un juego de retos para mayores de 18 años. Para jugar basta un móvil.">
+<title>HanShot · Mesa</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../style.css">
+<style>
+.hoja { max-width: 560px; }
+h1 { margin-top: 22px; font-size: clamp(3rem, 14vw, 4.6rem); }
+.codigo { margin: 26px 0 0; color: var(--suave); }
+.codigo b { color: var(--tinta); font-family: ui-monospace, Menlo, monospace; letter-spacing: .06em; }
+.mano3 { display: flex; justify-content: center; margin: 30px 0 6px; }
+.mano3 i { display: grid; place-items: center; width: 104px; aspect-ratio: .74; margin: 0 -11px; border-radius: 14px; background: var(--guindilla);
+  box-shadow: inset 0 0 0 4px var(--guindilla), inset 0 0 0 5px rgba(255,255,255,.35), 0 0 0 3px var(--mesa); }
+.mano3 i:nth-child(1) { transform: rotate(-9deg) translateY(7px); }
+.mano3 i:nth-child(2) { position: relative; z-index: 1; }
+.mano3 i:nth-child(3) { transform: rotate(9deg) translateY(7px); }
+.mano3 svg { width: 44px; }
+.acciones { display: grid; gap: 10px; margin: 26px 0 0; }
+.boton.claro { background: var(--alto); color: var(--tinta); }
+.boton[hidden] { display: none; }
+footer { align-items: center; }
+.nota { color: var(--suave); font-size: .95rem; }
+.panel { margin-top: 26px; } .panel + .panel, .ios + .panel { margin-top: 12px; }
+.android, .es-android .ios { display: none; } .es-android .android { display: block; }
+</style>
+<script>
+if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('es-android');
+if (!location.hash && !/^(es|ca|gl|eu)/i.test(navigator.language)) location.replace('#english');
+</script>
+</head>
+<body>
+<div class="hoja">
+<header class="barra">
+<a class="marca" href="../"><svg viewBox="120 30 720 900" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff544d"/><stop offset=".5" stop-color="#ed2133"/><stop offset="1" stop-color="#9e0a1f"/></linearGradient></defs><path d="M300 270C270 210 225 170 225 120C225 85 265 70 300 75" fill="none" stroke="#5cb84d" stroke-width="45" stroke-linecap="round"/><path d="M360 260C610 255 870 620 725 905C700 720 450 490 250 460C170 420 220 275 360 260Z" fill="url(#g)"/><path d="M450 330C570 330 650 420 690 540" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="28" stroke-linecap="round"/><path d="M230 300C270 245 340 220 400 235C420 270 400 300 360 320C340 330 320 320 300 330C290 360 280 390 250 400C215 380 205 335 230 300Z" fill="#5cb84d"/></svg>HanShot</a>
+<nav class="idioma" aria-label="Idioma · Language"><a href="#es" lang="es">Español</a><a href="#english" lang="en">English</a></nav>
+</header>
+<main>
+<div id="es">
+<p class="codigo" hidden>Mesa <b></b></p>
+<div class="mano3" aria-hidden="true"><i><svg viewBox="120 30 720 900" aria-hidden="true"><path d="M300 270C270 210 225 170 225 120C225 85 265 70 300 75" fill="none" stroke="#fff" stroke-width="45" stroke-linecap="round"/><path d="M360 260C610 255 870 620 725 905C700 720 450 490 250 460C170 420 220 275 360 260Z" fill="#fff"/><path d="M450 330C570 330 650 420 690 540" fill="none" stroke="#ed2133" stroke-opacity=".5" stroke-width="28" stroke-linecap="round"/><path d="M230 300C270 245 340 220 400 235C420 270 400 300 360 320C340 330 320 320 300 330C290 360 280 390 250 400C215 380 205 335 230 300Z" fill="#fff"/></svg></i><i><svg viewBox="120 30 720 900" aria-hidden="true"><path d="M300 270C270 210 225 170 225 120C225 85 265 70 300 75" fill="none" stroke="#fff" stroke-width="45" stroke-linecap="round"/><path d="M360 260C610 255 870 620 725 905C700 720 450 490 250 460C170 420 220 275 360 260Z" fill="#fff"/><path d="M450 330C570 330 650 420 690 540" fill="none" stroke="#ed2133" stroke-opacity=".5" stroke-width="28" stroke-linecap="round"/><path d="M230 300C270 245 340 220 400 235C420 270 400 300 360 320C340 330 320 320 300 330C290 360 280 390 250 400C215 380 205 335 230 300Z" fill="#fff"/></svg></i><i><svg viewBox="120 30 720 900" aria-hidden="true"><path d="M300 270C270 210 225 170 225 120C225 85 265 70 300 75" fill="none" stroke="#fff" stroke-width="45" stroke-linecap="round"/><path d="M360 260C610 255 870 620 725 905C700 720 450 490 250 460C170 420 220 275 360 260Z" fill="#fff"/><path d="M450 330C570 330 650 420 690 540" fill="none" stroke="#ed2133" stroke-opacity=".5" stroke-width="28" stroke-linecap="round"/><path d="M230 300C270 245 340 220 400 235C420 270 400 300 360 320C340 330 320 320 300 330C290 360 280 390 250 400C215 380 205 335 230 300Z" fill="#fff"/></svg></i></div>
+<div class="ios">
+<h1>Lanza cartas en esta mesa</h1>
+<p class="entrada">Elige un reto y a quién le toca. Saldrá en la mesa como uno más y nadie sabrá que ha sido cosa tuya.</p>
+<p class="acciones"><a class="boton" href="https://apps.apple.com/app/hanshot/id6744020352">Conseguir HanShot gratis</a><a class="boton claro abrir" hidden>Ya la tengo, abrir la mesa</a></p>
+<p class="nota">Para mayores de 18 años. Al instalarla tienes un regalo de hasta 3 cartas. Cuando la abras, vuelve a escanear el QR.</p>
+<section class="panel"><h2>¿No quieres instalar nada?</h2><p>Juegas igual con el móvil de la mesa. Pide que te apunten y te tocarán los mismos retos.</p></section>
+</div>
+<div class="android">
+<h1>Juegas sin instalar nada</h1>
+<p class="entrada">Pide que te apunten en el móvil de la mesa. Te tocarán los mismos retos que a los demás.</p>
+<p class="nota">Juego para mayores de 18 años. Por ahora, lanzar cartas desde tu móvil solo se puede en iPhone.</p>
+</div>
+<section class="panel"><h2>¿Cómo se juega?</h2><p>Sale un reto con uno o varios nombres. Alguien lo lee en alto y a quien le toca, lo hace. Cada persona decide antes hasta dónde quiere llegar.</p></section>
+</div>
+<div id="english" lang="en">
+<p class="codigo" hidden>Table <b></b></p>
+<div class="mano3" aria-hidden="true"><i><svg viewBox="120 30 720 900" aria-hidden="true"><path d="M300 270C270 210 225 170 225 120C225 85 265 70 300 75" fill="none" stroke="#fff" stroke-width="45" stroke-linecap="round"/><path d="M360 260C610 255 870 620 725 905C700 720 450 490 250 460C170 420 220 275 360 260Z" fill="#fff"/><path d="M450 330C570 330 650 420 690 540" fill="none" stroke="#ed2133" stroke-opacity=".5" stroke-width="28" stroke-linecap="round"/><path d="M230 300C270 245 340 220 400 235C420 270 400 300 360 320C340 330 320 320 300 330C290 360 280 390 250 400C215 380 205 335 230 300Z" fill="#fff"/></svg></i><i><svg viewBox="120 30 720 900" aria-hidden="true"><path d="M300 270C270 210 225 170 225 120C225 85 265 70 300 75" fill="none" stroke="#fff" stroke-width="45" stroke-linecap="round"/><path d="M360 260C610 255 870 620 725 905C700 720 450 490 250 460C170 420 220 275 360 260Z" fill="#fff"/><path d="M450 330C570 330 650 420 690 540" fill="none" stroke="#ed2133" stroke-opacity=".5" stroke-width="28" stroke-linecap="round"/><path d="M230 300C270 245 340 220 400 235C420 270 400 300 360 320C340 330 320 320 300 330C290 360 280 390 250 400C215 380 205 335 230 300Z" fill="#fff"/></svg></i><i><svg viewBox="120 30 720 900" aria-hidden="true"><path d="M300 270C270 210 225 170 225 120C225 85 265 70 300 75" fill="none" stroke="#fff" stroke-width="45" stroke-linecap="round"/><path d="M360 260C610 255 870 620 725 905C700 720 450 490 250 460C170 420 220 275 360 260Z" fill="#fff"/><path d="M450 330C570 330 650 420 690 540" fill="none" stroke="#ed2133" stroke-opacity=".5" stroke-width="28" stroke-linecap="round"/><path d="M230 300C270 245 340 220 400 235C420 270 400 300 360 320C340 330 320 320 300 330C290 360 280 390 250 400C215 380 205 335 230 300Z" fill="#fff"/></svg></i></div>
+<div class="ios">
+<h1>Play cards at this table</h1>
+<p class="entrada">Pick a dare and who gets it. It shows up at the table like any other, and nobody will know it was you.</p>
+<p class="acciones"><a class="boton" href="https://apps.apple.com/app/hanshot/id6744020352">Get HanShot for free</a><a class="boton claro abrir" hidden>I have it, open the table</a></p>
+<p class="nota">For people over 18. You get a gift of up to 3 cards when you install it. Once it’s open, scan the QR code again.</p>
+<section class="panel"><h2>Don’t want to install anything?</h2><p>You can still play on the table’s phone. Ask them to add you and you’ll get the same dares.</p></section>
+</div>
+<div class="android">
+<h1>You can play without installing anything</h1>
+<p class="entrada">Ask them to add you on the table’s phone. You’ll get the same dares as everyone else.</p>
+<p class="nota">A game for people over 18. For now, you can only play cards from your own phone on iPhone.</p>
+</div>
+<section class="panel"><h2>How does it work?</h2><p>A dare comes up with one or more names on it. Someone reads it out loud and whoever it names does it. Everyone sets how far they want to go beforehand.</p></section>
+</div>
+</main>
+<footer><span><a href="../privacidad.html">Privacidad · Privacy</a></span><span>© 2026 Roberto Pitarch</span></footer>
+</div>
+<script>
+// Solo se acepta un código con la forma de los de HanShot
+var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+if (/^[A-Z0-9]{6}$/.test(code)) {
+  document.querySelectorAll('.codigo').forEach(function (p) { p.querySelector('b').textContent = code; p.hidden = false; });
+  document.querySelectorAll('.abrir').forEach(function (a) { a.href = 'hanshot://join?code=' + code; a.hidden = false; });
+}
+</script>
+</body>
+</html>
