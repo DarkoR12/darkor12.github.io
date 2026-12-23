@@ -22,16 +22,18 @@ h1, h2, .marca, .carta b { font-family: -apple-system, BlinkMacSystemFont, Impac
   font-size: 1.5rem; font-weight: 900; font-stretch: 50%; }
 .marca svg { width: 34px; height: 34px; }
 .idioma { display: flex; padding: 3px; border-radius: 99px; background: var(--alto); }
-.idioma a { display: flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 99px; color: var(--suave);
+.idioma a { display: flex; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 99px; color: var(--suave);
   font-size: .9rem; font-weight: 600; text-decoration: none; }
-.idioma a[href="#es"], body:has(#english:target) .idioma a[href="#english"] { background: var(--panel); color: var(--tinta); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
-body:has(#english:target) .idioma a[href="#es"] { background: none; color: var(--suave); box-shadow: none; }
+.idioma a[href="#es"], body:has(#english:target) .idioma a[href="#english"], body:has(#deutsch:target) .idioma a[href="#deutsch"],
+body:has(#francais:target) .idioma a[href="#francais"] { background: var(--panel); color: var(--tinta); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+body:has(:is(#english, #deutsch, #francais):target) .idioma a[href="#es"] { background: none; color: var(--suave); box-shadow: none; }
 
 /* Un idioma cada vez */
-#es, #english { scroll-margin-top: 90px; }
-#english { display: none; }
-#english:target { display: block; }
-body:has(#english:target) #es { display: none; }
+#es, #english, #deutsch, #francais { scroll-margin-top: 90px; }
+#english, #deutsch, #francais { display: none; }
+:is(#english, #deutsch, #francais):target { display: block; }
+body:has(:is(#english, #deutsch, #francais):target) #es { display: none; }
+[hidden] { display: none; }
 
 h1 { margin: 34px 0 10px; font-size: clamp(3.2rem, 15vw, 5.6rem); line-height: .92; font-weight: 900; font-stretch: 50%; letter-spacing: -.005em; }
 .entrada { max-width: 34em; margin: 0; font-size: 1.1rem; }
@@ -44,7 +46,7 @@ h1 { margin: 34px 0 10px; font-size: clamp(3.2rem, 15vw, 5.6rem); line-height: .
 .carta::before { content: ""; position: absolute; inset: 4px; border: 1px solid currentColor; border-radius: 11px; opacity: .22; }
 .carta svg { width: 15px; height: 15px; fill: currentColor; }
 .carta svg + svg { position: absolute; right: -14%; bottom: -8%; width: 78%; height: auto; opacity: .13; }
-.carta b { position: relative; font-size: clamp(.95rem, 4.5vw, 1.5rem); line-height: 1.04; font-weight: 800; font-stretch: 50%; overflow-wrap: normal; }
+.carta b { position: relative; font-size: clamp(.8rem, 4vw, 1.5rem); line-height: 1.04; font-weight: 800; font-stretch: 50%; overflow-wrap: normal; }
 @media (max-width: 440px) { .mano { gap: 8px; } .carta { padding: 10px 8px 10px 10px; } }
 .carta:nth-child(1) { background: var(--comun); color: #120f0d; transform: rotate(-2.5deg); }
 .carta:nth-child(2) { background: var(--rara); transform: rotate(1.2deg) translateY(3px); }
